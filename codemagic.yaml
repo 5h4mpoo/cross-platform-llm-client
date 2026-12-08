@@ -14,10 +14,12 @@ workflows:
         script: git submodule update --init --recursive
       - name: Build llama.cpp for iOS
         script: |
-          which cmake || brew install cmake
+          set -ex
+          brew install cmake ninja || true
+          which cmake ninja
           cd local_plugins/llama_flutter_android
           bash scripts/build_llama_ios.sh
-          ls -R llama_ios | head -50
+          find . \( -name "llama.h" -o -name "libllama_ios.a" \)
       - name: Get packages
         script: flutter pub get
       - name: Install pods
